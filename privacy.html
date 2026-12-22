@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy (GDPR, CCPA &amp; Cookie Disclosure) — GetMeAQRCode</title>
+  <meta name="description"
+    content="Read GetMeAQRCode's Privacy Policy covering local browser-side QR generation, localStorage preferences, Google AdSense advertising cookies, GDPR, and CCPA rights.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://getmeaqrcode.com/privacy">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('qr_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) { }
+    })();
+  </script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4476156192268294"
+    crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><path d='M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm13-2h3v3h-3zm-5 5h3v3h-3zm3 0h3v3h-3zm2-2h3v3h-3zm-5-3h3v3h-3z'/></svg>">
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="header-container">
+      <a href="/" class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M14 20h7"></path>
+            <path d="M20 14v7"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span></span>
+          <span class="brand-tagline">Free ISO/IEC 18004 QR Studio</span>
+        </div>
+      </a>
+
+      <nav class="header-nav">
+        <a class="nav-link" href="/">Generator</a>
+        <a class="nav-link" href="/guides">Guides</a>
+        <a class="nav-link" href="/about">About</a>
+        <a class="nav-link" href="/contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path
+              d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a href="/" class="btn btn-primary">Open Generator</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="editorial-main narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <span>Privacy Policy</span>
+    </nav>
+
+    <section class="article-hero">
+      <span class="seo-pill">Legal &amp; Data Protection</span>
+      <h1>Privacy Policy</h1>
+      <p class="hero-subtitle">How GetMeAQRCode processes QR payloads locally in your browser, handles local storage,
+        and discloses third-party advertising cookies in compliance with GDPR and CCPA.</p>
+      <div class="article-meta-bar">
+        <span><strong>Last Updated:</strong> December 22, 2026</span>
+        <span><strong>Effective Domain:</strong> https://getmeaqrcode.com</span>
+      </div>
+    </section>
+
+    <article class="article-shell article-prose">
+      <h2>1. Zero-Upload Client-Side Processing</h2>
+      <p>GetMeAQRCode operates on a <strong>100% client-side architecture</strong>. Whenever you enter a website link,
+        Wi-Fi SSID and password, vCard business contact details, cryptocurrency wallet address, or upload a brand logo
+        into the generator, all ISO/IEC 18004 matrix encoding and image rendering takes place strictly inside your web
+        browser using JavaScript and HTML5 Canvas.</p>
+      <p>We do <strong>not</strong> transmit, collect, log, store, or sell the contents of the QR codes you generate, nor
+        do we maintain a database of user-uploaded logos.</p>
+
+      <h2>2. Browser Local Storage (`localStorage`)</h2>
+      <p>To enhance convenience without requiring user accounts or sign-ups, GetMeAQRCode uses your browser's built-in
+        <code>localStorage</code> solely on your own device for two optional preferences:</p>
+      <ul>
+        <li><code>qr_theme</code> — remembers whether you prefer Light Theme or Dark Theme across visits.</li>
+        <li><code>qr_saved_codes</code> — stores QR designs you explicitly click "Save to My Codes Collection" to keep.
+          This data never leaves your browser and can be cleared anytime using the delete button in the Saved QRs modal
+          or by clearing your browser site data.</li>
+      </ul>
+
+      <h2>3. Standard Hosting Server Logs</h2>
+      <p>GetMeAQRCode is hosted on Vercel's global edge infrastructure. Like nearly all websites on the internet, our
+        hosting provider may process standard technical connection logs (such as anonymized IP addresses, browser user
+        agents, referring URLs, and timestamps) strictly to maintain network availability, prevent abuse/DDoS attacks,
+        and deliver cached static assets.</p>
+
+      <h2>4. Google AdSense &amp; Third-Party Advertising Cookies</h2>
+      <p>To keep GetMeAQRCode completely free for all users without charging subscription fees or placing watermarks on
+        downloads, we partner with <strong>Google AdSense</strong> to display advertisements.</p>
+      <ul>
+        <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this
+          website or other websites on the internet.</li>
+        <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit
+          to GetMeAQRCode and/or other sites on the Internet.</li>
+        <li>Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com"
+            target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. Alternatively, users can opt out of a
+          third-party vendor's use of cookies for personalized advertising by visiting <a
+            href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
+      </ul>
+
+      <h2>5. GDPR Rights (European Economic Area &amp; UK Visitors)</h2>
+      <p>If you are located in the European Economic Area (EEA) or the United Kingdom, you have the right to access,
+        correct, restrict, or delete personal data processed by third-party advertising partners, as well as the right to
+        withdraw consent for personalized advertising cookies at any time via your browser settings or Google's Privacy
+        controls.</p>
+
+      <h2>6. CCPA Privacy Notice (California Residents)</h2>
+      <p>Under the California Consumer Privacy Act (CCPA), GetMeAQRCode does not sell personal information collected from
+        QR code forms (as we do not collect or store QR payloads on our servers). You may review or opt out of third-party
+        advertising cookie tracking through the opt-out links provided in Section 4 above.</p>
+
+      <h2>7. Children's Privacy</h2>
+      <p>GetMeAQRCode does not knowingly collect any personal identifiable information from children under the age of
+        13. If you believe a minor has submitted personal correspondence via email, please contact us immediately so we
+        can remove that correspondence.</p>
+
+      <h2>8. Contact Information</h2>
+      <p>If you have questions regarding this Privacy Policy or data protection practices, please visit our <a
+          href="/contact">Contact page</a> or email us at <code>support@getmeaqrcode.com</code>.</p>
+    </article>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-grid-expanded">
+      <div class="footer-col">
+        <a href="/" class="brand">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M14 20h7"></path>
+              <path d="M20 14v7"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span></span>
+            <span class="brand-tagline">Privacy-First QR Code Studio</span>
+          </div>
+        </a>
+        <p>Free, client-side ISO/IEC 18004 QR code generator with vector SVG export, custom brand logos, WCAG contrast
+          verification, and technical documentation.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools &amp; Formats</h4>
+        <ul>
+          <li><a href="/">QR Code Generator</a></li>
+          <li><a href="/?type=wifi">Wi-Fi QR Code Maker</a></li>
+          <li><a href="/?type=vcard">vCard Business Card Maker</a></li>
+          <li><a href="/?type=whatsapp">WhatsApp QR Generator</a></li>
+          <li><a href="/?tab=ai">Generative Art QR Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guides &amp; Documentation</h4>
+        <ul>
+          <li><a href="/guides">All Guides &amp; Tutorials</a></li>
+          <li><a href="/how-qr-codes-work">How QR Codes Work (ISO 18004)</a></li>
+          <li><a href="/wifi-qr-code-guide">Wi-Fi QR Setup &amp; Security</a></li>
+          <li><a href="/vcard-qr-code-guide">vCard 3.0 Networking Guide</a></li>
+          <li><a href="/qr-code-marketing-guide">QR Marketing &amp; UTM Tracking</a></li>
+          <li><a href="/print-design-best-practices">Commercial Print &amp; 10:1 Rule</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company &amp; Legal</h4>
+        <ul>
+          <li><a href="/about">About GetMeAQRCode</a></li>
+          <li><a href="/contact">Contact &amp; Support</a></li>
+          <li><a href="/contact#abuse">Report Phishing / Abuse</a></li>
+          <li><a href="/privacy">Privacy Policy (GDPR / CCPA)</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GetMeAQRCode. All rights reserved.</p>
+      <p class="denso-attribution"><strong>Legal Notice:</strong> QR Code is a registered trademark of <strong>DENSO WAVE
+          INCORPORATED</strong>.</p>
+    </div>
+  </footer>
+
+  <script src="/js/site-common.js"></script>
+</body>
+
+</html>
+

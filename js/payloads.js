@@ -47,7 +47,7 @@
       },
       encode: function () {
         let base = (document.getElementById('field-url')?.value || '').trim();
-        if (!base) return 'https://qrstudio.pro';
+        if (!base) return 'https://getmeaqrcode.com';
         if (!/^https?:\/\//i.test(base)) base = 'https://' + base;
 
         const utmCheck = document.getElementById('field-utm-check')?.checked;

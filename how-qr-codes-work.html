@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How QR Codes Work: ISO/IEC 18004, Matrix Anatomy &amp; Error Correction — GetMeAQRCode</title>
+  <meta name="description"
+    content="Deep technical breakdown of how QR codes encode data: Denso Wave's 1994 invention, 1:1:3:1:1 finder patterns, Version 1–40 capacities, mask patterns, and Reed-Solomon error correction.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://getmeaqrcode.com/how-qr-codes-work">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How QR Codes Work: ISO/IEC 18004, Matrix Anatomy & Reed-Solomon Error Correction",
+    "datePublished": "2026-11-05",
+    "dateModified": "2026-12-22",
+    "author": { "@type": "Organization", "name": "GetMeAQRCode Editorial Team" },
+    "publisher": { "@type": "Organization", "name": "GetMeAQRCode" },
+    "mainEntityOfPage": "https://getmeaqrcode.com/how-qr-codes-work"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('qr_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) { }
+    })();
+  </script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4476156192268294"
+    crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><path d='M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm13-2h3v3h-3zm-5 5h3v3h-3zm3 0h3v3h-3zm2-2h3v3h-3zm-5-3h3v3h-3z'/></svg>">
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="header-container">
+      <a href="/" class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M14 20h7"></path>
+            <path d="M20 14v7"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span></span>
+          <span class="brand-tagline">Free ISO/IEC 18004 QR Studio</span>
+        </div>
+      </a>
+
+      <nav class="header-nav">
+        <a class="nav-link" href="/">Generator</a>
+        <a class="nav-link active" href="/guides">Guides</a>
+        <a class="nav-link" href="/about">About</a>
+        <a class="nav-link" href="/contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path
+              d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a href="/" class="btn btn-primary">Open Generator</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="editorial-main narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/guides">Guides</a>
+      <span>/</span>
+      <span>How QR Codes Work</span>
+    </nav>
+
+    <section class="article-hero">
+      <span class="seo-pill">Technical Deep Dive</span>
+      <h1>How QR Codes Work: Matrix Anatomy, Versions &amp; Reed-Solomon Error Correction</h1>
+      <p class="hero-subtitle">Why can a smartphone camera read a tilted, partially covered square grid in 50
+        milliseconds? Inside the ISO/IEC 18004 standard that powers modern 2D barcodes.</p>
+      <div class="article-meta-bar">
+        <span><strong>Updated:</strong> December 22, 2026</span>
+        <span><strong>Reading Time:</strong> 7 minutes</span>
+        <span><strong>Standard Covered:</strong> ISO/IEC 18004:2015</span>
+      </div>
+    </section>
+
+    <div class="toc-card">
+      <h2>In This Technical Guide</h2>
+      <ol>
+        <li><a href="#origins">1. Why 1D Barcodes Failed &amp; Denso Wave's Solution</a></li>
+        <li><a href="#anatomy">2. Functional Regions Inside Every QR Grid</a></li>
+        <li><a href="#encoding">3. Encoding Modes &amp; Matrix Versions (1–40)</a></li>
+        <li><a href="#masking">4. Mask Patterns: Preventing Camera Confusion</a></li>
+        <li><a href="#reed-solomon">5. Reed-Solomon Math &amp; Logo Safety</a></li>
+      </ol>
+    </div>
+
+    <article class="article-shell article-prose">
+      <h2 id="origins">1. Why 1D Barcodes Failed &amp; Denso Wave's 1994 Solution</h2>
+      <p>Before Quick Response (QR) codes existed, factory floors and retail checkout lanes relied on 1D linear UPC
+        barcodes. A linear barcode stores information along only one axis—left to right—typically holding no more than
+        20 characters. In the early 1990s, automotive parts factories often had to print 8 to 10 separate linear barcodes
+        on a single component box just to track part numbers, batch dates, and destination lines.</p>
+      <p>In 1994, engineer <strong>Masahiro Hara</strong> and a two-person team at Japanese manufacturer <strong>Denso
+          Wave</strong> redesigned barcode symbology in two dimensions. By encoding binary bits both horizontally and
+        vertically inside a square grid, a single symbol could store over 100× more information while still being decoded
+        at high speed—inspiring the name <em>Quick Response</em>. Crucially, Denso Wave committed not to exercise its
+        patent rights for standardized codes, allowing ISO/IEC 18004 to become an open global infrastructure.</p>
+
+      <h2 id="anatomy">2. The 6 Functional Regions Inside Every QR Matrix</h2>
+      <p>When a smartphone camera points at a QR code, the decoder does not immediately read your URL. First, it uses
+        fixed geometric landmarks built into the grid to measure tilt, lens distortion, and module size:</p>
+      <ul>
+        <li><strong>Finder Patterns (3 Corner Eyes):</strong> The unmistakable large squares in the top-left, top-right,
+          and bottom-left corners are strictly structured at a black-white-black-white-black pixel width ratio of
+          <code>1:1:3:1:1</code>. Because almost no natural scene contains a <code>1:1:3:1:1</code> sequence along
+          arbitrary scan angles, software locates all three corners instantaneously—and uses the missing bottom-right
+          corner to calculate rotation (0° to 360°).</li>
+        <li><strong>Separators:</strong> A mandatory 1-module white border wraps the inner edges of all three finder
+          patterns so payload dots never blend into the corner landmarks.</li>
+        <li><strong>Timing Patterns:</strong> Two dotted lines (alternating black and white modules) run horizontally and
+          vertically along Row 6 and Column 6 between the finder patterns. These act as a ruler so the scanner knows the
+          exact coordinates of every cell.</li>
+        <li><strong>Alignment Patterns:</strong> Starting at Version 2 (25 × 25 modules), smaller 5 × 5 target squares
+          appear across the matrix. On a Version 40 code, there are 46 alignment patterns—correcting perspective warp on
+          curved bottles, wrinkled fabric, or angled posters.</li>
+        <li><strong>Format &amp; Version Information Strips:</strong> Located directly beside the finder patterns, these
+          protected bits announce the error correction level (L/M/Q/H) and which of the 8 mask patterns was applied.</li>
+        <li><strong>Quiet Zone:</strong> A clean 4-module-wide outer margin surrounding the entire code so nearby text
+          and borders do not interfere with edge detection.</li>
+      </ul>
+
+      <h2 id="encoding">3. Encoding Modes &amp; Matrix Versions (Versions 1 to 40)</h2>
+      <p>To pack as much information as possible into the smallest grid, the ISO/IEC 18004 specification defines four
+        primary compression modes—each using fewer bits per character for restricted alphabets:</p>
+      <div class="comparison-table-wrapper">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Encoding Mode</th>
+              <th>Allowed Characters</th>
+              <th>Max Capacity (Version 40, Level L)</th>
+              <th>Typical Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Numeric</strong></td>
+              <td><code>0–9</code> only</td>
+              <td>7,089 characters</td>
+              <td>Serial numbers, tracking IDs</td>
+            </tr>
+            <tr>
+              <td><strong>Alphanumeric</strong></td>
+              <td><code>0–9</code>, uppercase <code>A–Z</code>, space, <code>$%*+-./:</code></td>
+              <td>4,296 characters</td>
+              <td>Short uppercase URLs, event tickets</td>
+            </tr>
+            <tr>
+              <td><strong>Byte (UTF-8 / ISO-8859-1)</strong></td>
+              <td>Full ASCII &amp; Unicode text</td>
+              <td>2,953 bytes</td>
+              <td>Lowercase URLs, Wi-Fi, vCards, emojis</td>
+            </tr>
+            <tr>
+              <td><strong>Kanji</strong></td>
+              <td>Shift JIS double-byte characters</td>
+              <td>1,817 characters</td>
+              <td>Japanese industrial &amp; retail labels</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A QR code grows in discrete steps called <strong>Versions</strong>. <strong>Version 1</strong> is 21 × 21
+        modules. Every higher version adds 4 modules per side, up to <strong>Version 40</strong> at 177 × 177 modules.
+        You can inspect your own active QR code's exact module dimension and byte count anytime by clicking <strong>Inspect
+          Matrix &amp; Print Size</strong> under the preview canvas on our <a href="/">homepage generator</a>.</p>
+
+      <h2 id="masking">4. Mask Patterns: Preventing Camera Confusion</h2>
+      <p>Suppose your encoded URL produces long runs of consecutive zeroes, resulting in an empty 8 × 8 white patch or
+        an accidental <code>1:1:3:1:1</code> pattern inside the data area. That would confuse a camera sensor into
+        misidentifying the corner eyes.</p>
+      <p>To prevent this, every compliant QR encoder XORs the data area against <strong>8 standard Mask Patterns</strong>
+        (checkerboards, stripes, modulo grids), scores each candidate against four penalty rules (such as excessive
+        2 × 2 solid blocks or 5+ consecutive same-color dots), and selects the lowest-penalty mask automatically. This
+        is why two QR codes encoding nearly identical URLs can have completely different visual dot arrangements.</p>
+
+      <h2 id="reed-solomon">5. Reed-Solomon Error Correction &amp; Logo Embedding</h2>
+      <p>QR codes use polynomial arithmetic over Galois Field <code>GF(256)</code>—commonly known as <strong>Reed-Solomon
+          error correction</strong>, the same fault-tolerance family used in deep-space telemetry and Blu-ray discs.
+        Before drawing the modules, the encoder generates redundant error-correction codewords alongside your data:</p>
+      <ul>
+        <li><strong>Level L (7% recovery):</strong> Best when encoding massive vCards cleanly in tight spaces.</li>
+        <li><strong>Level M (15% recovery):</strong> Ideal default for clean indoor print, websites, and Wi-Fi cards.</li>
+        <li><strong>Level Q (25% recovery):</strong> Recommended for warehouse labels, shipping boxes, and outdoor flyers.</li>
+        <li><strong>Level H (30% recovery):</strong> Required when placing a logo in the center or printing styled art QR
+          codes.</li>
+      </ul>
+
+      <div class="callout-box">
+        <strong>Why You Should Never Cover Corner Eyes With Artwork</strong>
+        Reed-Solomon error correction protects the <em>payload codewords</em> in the interior of the grid—it does not
+        protect the 3 Corner Finder Eyes. Always keep the corner eyes sharp, unbroken, and high-contrast, and reserve
+        logo placement strictly for the center.
+      </div>
+
+      <div class="cta-banner-card">
+        <div>
+          <h3>Inspect Your Own QR Matrix Live</h3>
+          <p>Switch between Error Correction Levels L, M, Q, and H inside GetMeAQRCode and see how matrix density changes
+            in real time.</p>
+        </div>
+        <a href="/" class="btn btn-primary">Open QR Studio →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-grid-expanded">
+      <div class="footer-col">
+        <a href="/" class="brand">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M14 20h7"></path>
+              <path d="M20 14v7"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span></span>
+            <span class="brand-tagline">Privacy-First QR Code Studio</span>
+          </div>
+        </a>
+        <p>Free, client-side ISO/IEC 18004 QR code generator with vector SVG export, custom brand logos, WCAG contrast
+          verification, and technical documentation.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools &amp; Formats</h4>
+        <ul>
+          <li><a href="/">QR Code Generator</a></li>
+          <li><a href="/?type=wifi">Wi-Fi QR Code Maker</a></li>
+          <li><a href="/?type=vcard">vCard Business Card Maker</a></li>
+          <li><a href="/?type=whatsapp">WhatsApp QR Generator</a></li>
+          <li><a href="/?tab=ai">Generative Art QR Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guides &amp; Documentation</h4>
+        <ul>
+          <li><a href="/guides">All Guides &amp; Tutorials</a></li>
+          <li><a href="/how-qr-codes-work">How QR Codes Work (ISO 18004)</a></li>
+          <li><a href="/wifi-qr-code-guide">Wi-Fi QR Setup &amp; Security</a></li>
+          <li><a href="/vcard-qr-code-guide">vCard 3.0 Networking Guide</a></li>
+          <li><a href="/qr-code-marketing-guide">QR Marketing &amp; UTM Tracking</a></li>
+          <li><a href="/print-design-best-practices">Commercial Print &amp; 10:1 Rule</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company &amp; Legal</h4>
+        <ul>
+          <li><a href="/about">About GetMeAQRCode</a></li>
+          <li><a href="/contact">Contact &amp; Support</a></li>
+          <li><a href="/contact#abuse">Report Phishing / Abuse</a></li>
+          <li><a href="/privacy">Privacy Policy (GDPR / CCPA)</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GetMeAQRCode. All rights reserved.</p>
+      <p class="denso-attribution"><strong>Legal Notice:</strong> QR Code is a registered trademark of <strong>DENSO WAVE
+          INCORPORATED</strong>.</p>
+    </div>
+  </footer>
+
+  <script src="/js/site-common.js"></script>
+</body>
+
+</html>
+

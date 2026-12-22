@@ -1,25 +1,29 @@
 /**
  * GetMeAQRCode - Main Application Controller
  * Wires real-time forms, styling engine, live contrast safety checker,
- * AI Studio, modal dialogs, and multi-format exports.
+ * ISO/IEC 18004 readability audit, print distance calculator, AI Studio,
+ * and instant multi-format exports.
  */
 
-// Domain Protection Layer (Prevents Unauthorized Re-hosting)
+// Domain Protection Layer (Allows official domain, Vercel previews, local dev, and Google proxies)
 (function enforceDomainIntegrity() {
-  const authorizedHosts = [
+  const authorizedExact = [
     'getmeaqrcode.com',
     'www.getmeaqrcode.com',
-    'getmeaqrcode.vercel.app', // Vercel deployment
-    'getmeaqrcode.pages.dev',  // Cloudflare Pages deployment
+    'getmeaqrcode.vercel.app',
+    'getmeaqrcode.pages.dev',
     'localhost',
     '127.0.0.1',
-    '' // Local file:// protocol testing
+    ''
   ];
 
-  const currentHost = window.location.hostname;
-  const isAuthorized = authorizedHosts.some(host => {
-    return host === '' ? (!currentHost || window.location.protocol === 'file:') : currentHost.endsWith(host);
-  });
+  const currentHost = (window.location.hostname || '').toLowerCase();
+  const isAuthorized =
+    authorizedExact.includes(currentHost) ||
+    window.location.protocol === 'file:' ||
+    (currentHost.startsWith('getmeaqrcode-') && currentHost.endsWith('.vercel.app')) ||
+    currentHost.endsWith('.googleusercontent.com') ||
+    currentHost.endsWith('.translate.goog');
 
   if (!isAuthorized) {
     console.warn('Unauthorized clone detected. Redirecting to official platform...');
@@ -32,8 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const qrCanvas = document.getElementById('qr-canvas');
   const formContainer = document.getElementById('form-fields-container');
   const typesGrid = document.getElementById('types-grid');
-  const dynamicToggle = document.getElementById('dynamic-qr-toggle');
-  const dynamicAlert = document.getElementById('dynamic-alert-box');
   const contrastBadge = document.getElementById('contrast-badge');
   const contrastText = document.getElementById('contrast-text');
 
@@ -49,17 +51,16 @@ document.addEventListener('DOMContentLoaded', () => {
     isTransparentBg: false,
     frame: 'none',
     frameText: 'SCAN ME',
-    frameColor: '#6366f1'
+    frameColor: '#6366f1',
+    errorCorrection: 'M'
   });
 
-  // Instantiate AI Studio & Analytics
+  // Instantiate AI Studio
   const aiEngine = new AIGenerator.AIGenerator(renderer);
-  const analyticsDashboard = new QRAnalytics();
 
   // App State
   let currentType = 'url';
   let exportResolution = 1024;
-  let activeLogoType = 'none';
   let customLogoImg = null;
 
   // Debounced input handler for 60fps rendering
@@ -81,14 +82,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     formContainer.innerHTML = schema.renderForm();
 
-    // Attach listeners to all inputs in form
     const inputs = formContainer.querySelectorAll('input, textarea, select');
     inputs.forEach(input => {
       input.addEventListener('input', triggerRender);
       input.addEventListener('change', triggerRender);
     });
 
-    // Special handlers inside form (e.g., UTM toggle)
     const utmCheck = document.getElementById('field-utm-check');
     const utmRow = document.getElementById('utm-fields-row');
     if (utmCheck && utmRow) {
@@ -104,14 +103,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Compute Payload Text
   function updateQRPayload() {
     const schema = QRPayloads[currentType];
-    let payload = schema ? schema.encode() : 'https://qrstudio.pro';
-
-    // If dynamic QR is toggled on, encode through managed shortlink
-    if (dynamicToggle && dynamicToggle.checked) {
-      payload = 'https://qr.studio/x7K9';
-    }
-
-    renderer.options.text = payload;
+    const payload = schema ? schema.encode() : 'https://getmeaqrcode.com';
+    renderer.options.text = payload || 'https://getmeaqrcode.com';
   }
 
   // 3. Contrast & Scannability Checker
@@ -126,8 +119,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Initialize with URL form
-  renderTypeForm('url');
+  // Sync active Error Correction button UI
+  const ecPresets = document.getElementById('ec-level-presets');
+  function syncErrorCorrectionUI(level) {
+    if (!ecPresets) return;
+    ecPresets.querySelectorAll('.ec-chip').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.ec === level);
+    });
+  }
+
+  // Deep-linking support (e.g. /?type=wifi or /?tab=ai)
+  const urlParams = new URLSearchParams(window.location.search);
+  const requestedType = urlParams.get('type');
+  const initialType = (requestedType && QRPayloads[requestedType]) ? requestedType : 'url';
+
+  typesGrid.querySelectorAll('.type-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.type === initialType);
+  });
+  renderTypeForm(initialType);
 
   // Category Selection
   typesGrid.addEventListener('click', (e) => {
@@ -137,14 +146,6 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.classList.add('active');
     renderTypeForm(btn.dataset.type);
   });
-
-  // Dynamic QR Toggle
-  if (dynamicToggle) {
-    dynamicToggle.addEventListener('change', () => {
-      dynamicAlert.classList.toggle('hidden', !dynamicToggle.checked);
-      triggerRender();
-    });
-  }
 
   // Step Tabs Navigation (Content / Design / AI)
   const tabButtons = document.querySelectorAll('.tab-btn');
@@ -163,6 +164,12 @@ document.addEventListener('DOMContentLoaded', () => {
         tabPanels[key].classList.toggle('active', key === tabKey);
       }
     });
+  }
+
+  if (urlParams.get('tab') === 'ai' || window.location.hash === '#ai-studio') {
+    switchTab('ai');
+  } else if (urlParams.get('tab') === 'design') {
+    switchTab('design');
   }
 
   tabButtons.forEach(btn => {
@@ -350,6 +357,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Error Correction Level Selector (L / M / Q / H)
+  if (ecPresets) {
+    ecPresets.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ec-chip');
+      if (!btn) return;
+      const ec = btn.dataset.ec;
+      syncErrorCorrectionUI(ec);
+      renderer.setOptions({ errorCorrection: ec });
+      triggerRender();
+    });
+  }
+
   // Logos & Icons
   const logoPresets = document.getElementById('logo-presets');
   const logoFileInput = document.getElementById('logo-file-input');
@@ -358,7 +377,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const logoPreviewImg = document.getElementById('logo-preview-img');
   const btnRemoveLogo = document.getElementById('btn-remove-logo');
 
-  // Preset Logos SVGs / URLs
   const presetSvgs = {
     google: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23EA4335' d='M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.3 9 5 12 5z'/><path fill='%234285F4' d='M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z'/><path fill='%23FBBC05' d='M5.6 14.8c-.2-.7-.4-1.5-.4-2.3 0-.8.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 12.4 0 15.3c0 2.2.5 4.3 1.4 6.2l3.7-2.9c.3-1.3.5-2.6.5-3.8z'/><path fill='%2334A853' d='M12 23.5c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 16.9C3.7 20.7 7.5 23.5 12 23.5z'/></svg>",
     instagram: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E1306C'><circle cx='12' cy='12' r='4'/><path d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z'/></svg>",
@@ -375,8 +393,6 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.classList.add('active');
 
     const logoKey = btn.dataset.logo;
-    activeLogoType = logoKey;
-
     if (logoKey === 'none') {
       renderer.setOptions({ logoImg: null });
       logoPreviewBox.classList.add('hidden');
@@ -387,6 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const img = new Image();
     img.onload = () => {
       renderer.setOptions({ logoImg: img });
+      syncErrorCorrectionUI('H');
       logoPreviewImg.src = presetSvgs[logoKey];
       logoPreviewBox.classList.remove('hidden');
       triggerRender();
@@ -394,7 +411,6 @@ document.addEventListener('DOMContentLoaded', () => {
     img.src = presetSvgs[logoKey];
   });
 
-  // Custom Logo Upload
   function handleLogoFile(file) {
     if (!file || !file.type.startsWith('image/')) return;
     const reader = new FileReader();
@@ -403,6 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
       img.onload = () => {
         customLogoImg = img;
         renderer.setOptions({ logoImg: img });
+        syncErrorCorrectionUI('H');
         logoPreviewImg.src = evt.target.result;
         logoPreviewBox.classList.remove('hidden');
         logoPresets.querySelectorAll('.logo-btn').forEach(b => b.classList.remove('active'));
@@ -445,6 +462,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const aiStylesGrid = document.getElementById('ai-styles-grid');
   const btnGenerateAi = document.getElementById('btn-generate-ai');
   const aiPromptInput = document.getElementById('ai-prompt-input');
+  const aiStrengthSlider = document.getElementById('ai-strength-slider');
+  const aiStrengthVal = document.getElementById('ai-strength-val');
+
+  if (aiStrengthSlider && aiStrengthVal) {
+    const labels = {
+      1: 'Higher Creativity',
+      2: 'Balanced (High Scan Rate)',
+      3: 'Maximum Scannability'
+    };
+    aiStrengthSlider.addEventListener('input', () => {
+      aiStrengthVal.innerText = labels[aiStrengthSlider.value] || labels[2];
+    });
+  }
 
   aiStylesGrid.addEventListener('click', (e) => {
     const card = e.target.closest('.ai-style-card');
@@ -462,12 +492,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   btnGenerateAi.addEventListener('click', () => {
     const prompt = aiPromptInput.value.trim() || 'Cyberpunk neon cafe';
+    const strength = aiStrengthSlider ? parseInt(aiStrengthSlider.value, 10) : 2;
     btnGenerateAi.disabled = true;
     btnGenerateAi.innerHTML = '<span>✨ Synthesizing...</span>';
 
-    aiEngine.synthesize(prompt, selectedAiStyle, 2, (pct) => {
-      // Progress
-    }, (res) => {
+    aiEngine.synthesize(prompt, selectedAiStyle, strength, () => {}, () => {
       btnGenerateAi.disabled = false;
       btnGenerateAi.innerHTML = '<span class="sparkle-icon">✨</span> Generate AI QR Code Artwork';
       updateContrastMeter();
@@ -486,61 +515,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Export Buttons & High-RPM Download Ad Interstitial
-  const downloadAdModal = document.getElementById('download-ad-modal');
-  const countdownTimerText = document.getElementById('countdown-timer-text');
-  const btnInstantDownload = document.getElementById('btn-instant-download');
-  let pendingDownloadAction = null;
-  let countdownTimer = null;
-
-  function triggerMonetizedDownload(actionFn) {
-    pendingDownloadAction = actionFn;
-    downloadAdModal.classList.remove('hidden');
-
-    let secondsLeft = 3;
-    countdownTimerText.innerHTML = `Download starts automatically in <strong>${secondsLeft}</strong> seconds...`;
-
-    clearInterval(countdownTimer);
-    countdownTimer = setInterval(() => {
-      secondsLeft--;
-      if (secondsLeft > 0) {
-        countdownTimerText.innerHTML = `Download starts automatically in <strong>${secondsLeft}</strong> seconds...`;
-      } else {
-        clearInterval(countdownTimer);
-        downloadAdModal.classList.add('hidden');
-        if (pendingDownloadAction) {
-          pendingDownloadAction();
-          pendingDownloadAction = null;
-        }
-      }
-    }, 1000);
-  }
-
-  btnInstantDownload.addEventListener('click', () => {
-    clearInterval(countdownTimer);
-    downloadAdModal.classList.add('hidden');
-    if (pendingDownloadAction) {
-      pendingDownloadAction();
-      pendingDownloadAction = null;
-    }
-  });
-
+  // Instant 1-Click Downloads (No artificial wait, no ad interstitials)
   document.getElementById('btn-download-png').addEventListener('click', () => {
-    triggerMonetizedDownload(() => {
-      renderer.downloadPNG(`getmeaqrcode-${currentType}-${exportResolution}px.png`, exportResolution);
-    });
+    renderer.downloadPNG(`getmeaqrcode-${currentType}-${exportResolution}px.png`, exportResolution);
   });
 
   document.getElementById('btn-download-svg').addEventListener('click', () => {
-    triggerMonetizedDownload(() => {
-      renderer.downloadSVG(`getmeaqrcode-${currentType}.svg`);
-    });
+    renderer.downloadSVG(`getmeaqrcode-${currentType}.svg`);
   });
 
   document.getElementById('btn-download-pdf').addEventListener('click', () => {
-    // Generate high-res print document window
     const dataUrl = qrCanvas.toDataURL('image/png');
     const printWin = window.open('', '_blank');
+    if (!printWin) return;
     printWin.document.write(`
       <!DOCTYPE html>
       <html>
@@ -555,11 +542,11 @@ document.addEventListener('DOMContentLoaded', () => {
         </style>
       </head>
       <body>
-        <img src="${dataUrl}">
+        <img src="${dataUrl}" alt="Printable QR Code">
         <h2>Scan with Smartphone Camera</h2>
         <p>Generated by GetMeAQRCode (ISO/IEC 18004 Standard)</p>
         <div class="no-print" style="margin-top:20px;">
-          <button onclick="window.print()" style="padding:10px 20px; font-weight:bold; cursor:pointer; background:#6366f1; color:#fff; border:none; border-radius:6px;">Print Now</button>
+          <button onclick="window.print()" style="padding:10px 20px; font-weight:bold; cursor:pointer; background:#6366f1; color:#fff; border:none; border-radius:6px;">Print / Save as PDF</button>
         </div>
       </body>
       </html>
@@ -583,30 +570,62 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Test Scan Decoder Modal
+  // Real ISO/IEC 18004 Readability Audit & Print Size Calculator Modal
   const scanTestModal = document.getElementById('scan-test-modal');
   const btnScanTest = document.getElementById('btn-scan-test');
+  const navPrintCalc = document.getElementById('nav-print-calc');
   const testResultType = document.getElementById('test-result-type');
   const testResultPayload = document.getElementById('test-result-payload');
+  const auditMatrixEl = document.getElementById('audit-matrix-size');
+  const auditBytesEl = document.getElementById('audit-payload-bytes');
+  const auditEcEl = document.getElementById('audit-ec-level');
+  const auditContrastEl = document.getElementById('audit-contrast-ratio');
+  const calcDistanceInput = document.getElementById('calc-distance-input');
+  const calcUnitSelect = document.getElementById('calc-unit-select');
+  const calcResultText = document.getElementById('calc-result-text');
+  const calcDpiText = document.getElementById('calc-dpi-text');
 
-  btnScanTest.addEventListener('click', () => {
-    testResultType.innerText = `Type: ${QRPayloads[currentType]?.title || 'Website'}`;
-    testResultPayload.innerText = renderer.options.text;
+  function updatePrintCalculator() {
+    if (!calcDistanceInput || !calcResultText) return;
+    const rawDist = parseFloat(calcDistanceInput.value) || 30;
+    const unit = calcUnitSelect ? calcUnitSelect.value : 'cm';
+    const distCm = unit === 'm' ? rawDist * 100 : (unit === 'in' ? rawDist * 2.54 : rawDist);
+    const moduleCount = renderer.qr ? renderer.qr.getModuleCount() : 29;
+
+    // 10:1 ISO scanning ratio, adjusted up slightly for high-density matrices (> 41 modules)
+    const densityFactor = moduleCount > 41 ? 1.2 : 1.0;
+    const minWidthCm = Math.max(2.0, (distCm / 10) * densityFactor);
+    const minWidthIn = minWidthCm / 2.54;
+    const minPixels300Dpi = Math.ceil(minWidthIn * 300);
+
+    calcResultText.innerText = `${minWidthCm.toFixed(1)} × ${minWidthCm.toFixed(1)} cm (${minWidthIn.toFixed(2)} in)`;
+    if (calcDpiText) {
+      calcDpiText.innerText = `Recommended export: Vector SVG or ≥ ${Math.max(1024, minPixels300Dpi)}px PNG (300 DPI)`;
+    }
+  }
+
+  function openAuditModal() {
+    const moduleCount = renderer.qr ? renderer.qr.getModuleCount() : 29;
+    const payload = renderer.options.text || '';
+    const byteLen = new TextEncoder().encode(payload).length;
+    const ec = renderer.options.logoImg ? 'H (30%)' : `${renderer.options.errorCorrection || 'M'}`;
+    const contrast = renderer.getContrastScore();
+
+    testResultType.innerText = `Type: ${QRPayloads[currentType]?.title || 'Website Link'}`;
+    testResultPayload.innerText = payload;
+    if (auditMatrixEl) auditMatrixEl.innerText = `${moduleCount} × ${moduleCount}`;
+    if (auditBytesEl) auditBytesEl.innerText = `${byteLen} bytes`;
+    if (auditEcEl) auditEcEl.innerText = ec;
+    if (auditContrastEl) auditContrastEl.innerText = renderer.options.isTransparentBg ? 'Transparent BG' : `${contrast.ratio}:1`;
+
+    updatePrintCalculator();
     scanTestModal.classList.remove('hidden');
-  });
+  }
 
-  // Pricing Modal
-  const pricingModal = document.getElementById('pricing-modal');
-  document.getElementById('btn-pricing').addEventListener('click', () => {
-    pricingModal.classList.remove('hidden');
-  });
-
-  // Analytics Modal
-  const analyticsModal = document.getElementById('analytics-modal');
-  document.getElementById('nav-analytics').addEventListener('click', () => {
-    analyticsModal.classList.remove('hidden');
-    setTimeout(() => { analyticsDashboard.render(); }, 50);
-  });
+  if (btnScanTest) btnScanTest.addEventListener('click', openAuditModal);
+  if (navPrintCalc) navPrintCalc.addEventListener('click', openAuditModal);
+  if (calcDistanceInput) calcDistanceInput.addEventListener('input', updatePrintCalculator);
+  if (calcUnitSelect) calcUnitSelect.addEventListener('change', updatePrintCalculator);
 
   // History & Saved QRs (Local Storage)
   const historyModal = document.getElementById('history-modal');
@@ -631,7 +650,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderHistoryList() {
     const list = getSavedCodes();
     if (!list.length) {
-      historyListContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:2rem 0;">No saved QR codes yet. Click "Save to My Codes" to store codes here.</p>`;
+      historyListContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:2rem 0;">No saved QR codes yet. Click "Save to My Codes" to store codes locally in your browser.</p>`;
       return;
     }
 
@@ -730,7 +749,6 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const item = btn.parentElement;
       const wasActive = item.classList.contains('active');
-      // Optional: close other open items for accordion behavior
       document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
       if (!wasActive) {
         item.classList.add('active');
@@ -741,4 +759,3 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initial trigger to render QR on load
   triggerRender();
 });
-

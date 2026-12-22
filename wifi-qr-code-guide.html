@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wi-Fi QR Code Guide: Syntax, WPA3 Security &amp; Guest Setup — GetMeAQRCode</title>
+  <meta name="description"
+    content="Complete guide to creating Wi-Fi QR codes for Airbnbs, cafes, hotels, and offices. Learn the WIFI:T:WPA syntax, escaping special characters, security tips, and scan fixes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://getmeaqrcode.com/wifi-qr-code-guide">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Wi-Fi QR Code Guide: Syntax, WPA3 Security & Guest Setup",
+    "datePublished": "2026-11-05",
+    "dateModified": "2026-12-22",
+    "author": { "@type": "Organization", "name": "GetMeAQRCode Editorial Team" },
+    "publisher": { "@type": "Organization", "name": "GetMeAQRCode" },
+    "mainEntityOfPage": "https://getmeaqrcode.com/wifi-qr-code-guide"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('qr_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) { }
+    })();
+  </script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4476156192268294"
+    crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><path d='M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm13-2h3v3h-3zm-5 5h3v3h-3zm3 0h3v3h-3zm2-2h3v3h-3zm-5-3h3v3h-3z'/></svg>">
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="header-container">
+      <a href="/" class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M14 20h7"></path>
+            <path d="M20 14v7"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span></span>
+          <span class="brand-tagline">Free ISO/IEC 18004 QR Studio</span>
+        </div>
+      </a>
+
+      <nav class="header-nav">
+        <a class="nav-link" href="/">Generator</a>
+        <a class="nav-link active" href="/guides">Guides</a>
+        <a class="nav-link" href="/about">About</a>
+        <a class="nav-link" href="/contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path
+              d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a href="/?type=wifi" class="btn btn-primary">Create Wi-Fi QR</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="editorial-main narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/guides">Guides</a>
+      <span>/</span>
+      <span>Wi-Fi QR Code Guide</span>
+    </nav>
+
+    <section class="article-hero">
+      <span class="seo-pill">Hospitality &amp; Guest Networking</span>
+      <h1>The Complete Wi-Fi QR Code Guide: Syntax, Security &amp; Setup</h1>
+      <p class="hero-subtitle">Eliminate mistyped passwords for Airbnb guests, coffee shop customers, and office
+        visitors—without ever sending your Wi-Fi password to an external server.</p>
+      <div class="article-meta-bar">
+        <span><strong>Updated:</strong> December 22, 2026</span>
+        <span><strong>Reading Time:</strong> 6 minutes</span>
+        <span><strong>Works On:</strong> iOS 11+ &amp; Android 10+</span>
+      </div>
+    </section>
+
+    <div class="toc-card">
+      <h2>Quick Navigation</h2>
+      <ol>
+        <li><a href="#syntax">1. How the Standardized Wi-Fi QR Syntax Works</a></li>
+        <li><a href="#security">2. Router Security Checklist Before Printing Plaques</a></li>
+        <li><a href="#escaping">3. Escaping Special Characters in Passwords</a></li>
+        <li><a href="#troubleshooting">4. Troubleshooting: Why a Phone Won't Auto-Join</a></li>
+      </ol>
+    </div>
+
+    <article class="article-shell article-prose">
+      <h2 id="syntax">1. How the Standardized Wi-Fi QR Syntax Works</h2>
+      <p>Unlike website QR codes, a Wi-Fi QR code never opens a web browser and does not require an internet connection
+        to work. Instead, iOS Camera and Android scanners recognize the <code>WIFI:</code> schema popularized by the
+        ZXing specification and prompt the user with a single native dialog: <strong>"Join Network?"</strong></p>
+
+      <pre>WIFI:T:WPA;S:CafeRoastery_Guest;P:Espresso2026!;H:false;;</pre>
+
+      <ul>
+        <li><code>T:</code> <strong>Encryption Type:</strong> Set to <code>WPA</code> (covers WPA, WPA2, and WPA3
+          Personal routers), <code>WEP</code> for legacy hardware, or <code>nopass</code> for open public hotspots.</li>
+        <li><code>S:</code> <strong>Network Name (SSID):</strong> Must match your router's broadcast name with exact
+          upper/lowercase spelling and spacing.</li>
+        <li><code>P:</code> <strong>Password (Pre-Shared Key):</strong> Omit entirely when <code>T:nopass</code> is
+          used.</li>
+        <li><code>H:</code> <strong>Hidden Network Flag:</strong> Optional boolean (<code>true</code> or
+          <code>false</code>) indicating whether SSID broadcast is disabled on your access point.</li>
+      </ul>
+
+      <h2 id="security">2. Privacy &amp; Security Best Practices for Hosts &amp; Businesses</h2>
+      <p>Because a Wi-Fi QR code is readable offline by anyone pointing a camera lens or QR decoder app at your framed
+        wall sign, treat the QR plaque with the same security model as a printed password card:</p>
+      <ol>
+        <li><strong>Always Create a Dedicated Guest SSID (VLAN Isolation):</strong> Never encode your primary home or
+          corporate office Wi-Fi password into a public sign. Enable your router's <em>Guest Network</em> with
+          <strong>AP/Client Isolation</strong> turned on so visitors can access the internet without seeing your smart
+          TVs, printers, POS terminals, or laptops.</li>
+        <li><strong>Use a Privacy-First Client-Side Generator:</strong> Many online QR websites send your SSID and
+          password in plain text to their servers to generate an image. GetMeAQRCode encodes your <code>WIFI:</code>
+          string 100% locally inside your browser—nothing ever leaves your computer.</li>
+        <li><strong>Consider WPA2/WPA3 Mixed Mode for Compatibility:</strong> Pure WPA3-only networks occasionally fail
+          on older laptops or IoT devices. Using <strong>WPA2/WPA3-Personal Transition Mode</strong> ensures every
+          smartphone joins smoothly via <code>T:WPA</code>.</li>
+      </ol>
+
+      <h2 id="escaping">3. Avoiding the #1 Mistake: Special Characters in Passwords</h2>
+      <p>In the <code>WIFI:</code> specification, four characters act as syntax delimiters: backslash (<code>\</code>),
+        semicolon (<code>;</code>), comma (<code>,</code>), and colon (<code>:</code>). If your password contains
+        <code>Cafe;2026</code> without escaping the semicolon, older scanners assume the password stops at
+        <code>Cafe</code> and fail with an "Incorrect Password" error.</p>
+      <p>GetMeAQRCode handles escaping automatically behind the scenes—prepending a backslash (for example,
+        <code>\;</code> or <code>\:</code>) whenever you enter special characters in our <a href="/?type=wifi">Wi-Fi QR
+          form</a>.</p>
+
+      <h2 id="troubleshooting">4. Troubleshooting: Why a Smartphone Won't Connect</h2>
+      <div class="comparison-table-wrapper">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Symptom</th>
+              <th>Likely Root Cause</th>
+              <th>Recommended Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>"Unable to join network"</strong></td>
+              <td>Case mismatch in SSID or extra trailing space copied into the form.</td>
+              <td>Verify exact capitalization of SSID and regenerate without trailing spaces.</td>
+            </tr>
+            <tr>
+              <td><strong>Android connects, iPhone stays silent</strong></td>
+              <td>Logo covers too much of the grid at Error Correction Level M, or Hidden SSID is enabled.</td>
+              <td>Keep Hidden SSID disabled if possible, and ensure Error Correction is set to <strong>H (30%)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Enterprise / Hotel Captive Portal fails</strong></td>
+              <td>Corporate 802.1X (RADIUS username + password) is not supported by standard <code>WIFI:</code> QR codes.</td>
+              <td>Use an open or PSK guest SSID that redirects to your captive portal splash page.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cta-banner-card">
+        <div>
+          <h3>Generate a Printable Guest Wi-Fi Plaque Now</h3>
+          <p>Add a "SCAN FOR FREE WI-FI" frame, upload your cafe or property logo, and export in Print PDF or 4K PNG.</p>
+        </div>
+        <a href="/?type=wifi" class="btn btn-primary">Create Wi-Fi QR Code →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-grid-expanded">
+      <div class="footer-col">
+        <a href="/" class="brand">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M14 20h7"></path>
+              <path d="M20 14v7"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span></span>
+            <span class="brand-tagline">Privacy-First QR Code Studio</span>
+          </div>
+        </a>
+        <p>Free, client-side ISO/IEC 18004 QR code generator with vector SVG export, custom brand logos, WCAG contrast
+          verification, and technical documentation.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools &amp; Formats</h4>
+        <ul>
+          <li><a href="/">QR Code Generator</a></li>
+          <li><a href="/?type=wifi">Wi-Fi QR Code Maker</a></li>
+          <li><a href="/?type=vcard">vCard Business Card Maker</a></li>
+          <li><a href="/?type=whatsapp">WhatsApp QR Generator</a></li>
+          <li><a href="/?tab=ai">Generative Art QR Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guides &amp; Documentation</h4>
+        <ul>
+          <li><a href="/guides">All Guides &amp; Tutorials</a></li>
+          <li><a href="/how-qr-codes-work">How QR Codes Work (ISO 18004)</a></li>
+          <li><a href="/wifi-qr-code-guide">Wi-Fi QR Setup &amp; Security</a></li>
+          <li><a href="/vcard-qr-code-guide">vCard 3.0 Networking Guide</a></li>
+          <li><a href="/qr-code-marketing-guide">QR Marketing &amp; UTM Tracking</a></li>
+          <li><a href="/print-design-best-practices">Commercial Print &amp; 10:1 Rule</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company &amp; Legal</h4>
+        <ul>
+          <li><a href="/about">About GetMeAQRCode</a></li>
+          <li><a href="/contact">Contact &amp; Support</a></li>
+          <li><a href="/contact#abuse">Report Phishing / Abuse</a></li>
+          <li><a href="/privacy">Privacy Policy (GDPR / CCPA)</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GetMeAQRCode. All rights reserved.</p>
+      <p class="denso-attribution"><strong>Legal Notice:</strong> QR Code is a registered trademark of <strong>DENSO WAVE
+          INCORPORATED</strong>.</p>
+    </div>
+  </footer>
+
+  <script src="/js/site-common.js"></script>
+</body>
+
+</html>
+

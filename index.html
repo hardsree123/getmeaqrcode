@@ -36,7 +36,7 @@
     content="Create custom branded QR codes with logos, colors, frames & AI artwork for free. No sign-up required, no expiration date. Download Vector SVG & 4K PNG.">
   <meta property="twitter:image" content="https://getmeaqrcode.com/og-preview.png">
 
-  <!-- JSON-LD Structured Data: WebApplication & SoftwareApplication -->
+  <!-- JSON-LD Structured Data: WebApplication -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,28 +46,21 @@
     "applicationCategory": "DesignApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas.",
-    "softwareVersion": "2.4.0",
-    "description": "Free online QR code generator offering vector SVG export, custom brand logos, color gradients, frame badges, dynamic tracking, and AI-styled generative art QR codes.",
+    "softwareVersion": "2.5.0",
+    "description": "Free client-side ISO/IEC 18004 QR code generator offering vector SVG export, custom brand logos, color gradients, frame badges, WCAG contrast checking, print distance calculation, and styled art QR codes.",
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.94",
-      "ratingCount": "2150",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "featureList": [
       "100% Free Static QR codes with no expiration",
       "No registration or sign-up required",
-      "Vector SVG, EPS, and 4096px print-ready PDF export",
-      "Custom brand logo upload with auto-margin clipping",
-      "Real-time WCAG color contrast checker",
-      "Generative AI Prompt-to-QR studio",
-      "20+ supported data formats including Wi-Fi, vCard, WhatsApp, and Menu"
+      "Vector SVG and 4096px print-ready PNG/PDF export",
+      "Custom brand logo upload with Level H error correction boost",
+      "Real-time WCAG color contrast checker & print size calculator",
+      "Generative Art QR studio",
+      "16+ supported data formats including Wi-Fi, vCard, WhatsApp, Crypto, and Menu"
     ]
   }
   </script>
@@ -121,14 +114,8 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Free QR Code Generator",
-        "item": "https://getmeaqrcode.com/#generator"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "AI QR Art Studio",
-        "item": "https://getmeaqrcode.com/#ai-studio"
+        "name": "QR Code Guides",
+        "item": "https://getmeaqrcode.com/guides"
       }
     ]
   }
@@ -166,10 +153,10 @@
       },
       {
         "@type": "Question",
-        "name": "What is the difference between Static and Dynamic QR codes?",
+        "name": "Can I track scans or edit my URL after printing a QR code?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Static QR codes encode the data directly into the matrix and cannot be changed once printed. Dynamic QR codes route through a short URL, allowing you to edit the destination link anytime and track scan counts, locations, and device statistics."
+          "text": "Static QR codes encode your URL directly into the grid so they never expire or depend on third-party redirect servers. To track scans in Google Analytics for free, add UTM campaign parameters using our built-in UTM builder. If you need post-print URL updates, encode a clean redirect URL on your own domain."
         }
       },
       {
@@ -204,7 +191,7 @@
     })();
   </script>
 
-  <!-- Google AdSense Script (Replace ca-pub-XXXXXXXXXXXXXXXX with your AdSense Publisher ID) -->
+  <!-- Google AdSense Auto Ads Script -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4476156192268294"
     crossorigin="anonymous"></script>
 
@@ -217,7 +204,7 @@
   <!-- Header / Navigation -->
   <header class="app-header">
     <div class="header-container">
-      <div class="brand">
+      <a href="/" class="brand">
         <div class="brand-logo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -230,11 +217,10 @@
           </svg>
         </div>
         <div class="brand-text">
-          <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span> <span
-              class="badge-pro">PRO</span></span>
-          <span class="brand-tagline">AI-Powered QR Generator</span>
+          <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span></span>
+          <span class="brand-tagline">Free ISO/IEC 18004 QR Studio</span>
         </div>
-      </div>
+      </a>
 
       <nav class="header-nav">
         <button class="nav-link active" data-view="generator">
@@ -246,28 +232,27 @@
         </button>
         <button class="nav-link" data-view="ai-studio" id="nav-ai-studio">
           <span class="sparkle-icon">✨</span>
-          AI Art Studio
-          <span class="badge-new">NEW</span>
+          Art Studio
         </button>
-        <button class="nav-link" data-view="analytics" id="nav-analytics">
+        <button class="nav-link" id="nav-print-calc">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 20V10M12 20V4M6 20v-6" />
+            <path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M9 12h6" />
           </svg>
-          Analytics & Tracking
+          Print Calculator
         </button>
-        <a class="nav-link" href="#guide" id="nav-guide">
+        <a class="nav-link" href="/guides">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </svg>
-          QR Guide
+          Guides
         </a>
         <button class="nav-link" data-view="history" id="nav-history">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
           </svg>
-          My Saved QRs <span class="history-count" id="history-badge">0</span>
+          Saved QRs <span class="history-count" id="history-badge">0</span>
         </button>
       </nav>
 
@@ -284,41 +269,21 @@
           </svg>
         </button>
 
-        <button class="btn btn-outline" id="btn-pricing">Pricing & Plans</button>
-        <button class="btn btn-primary" id="btn-login">Sign In</button>
+        <a href="/about" class="btn btn-outline">About</a>
+        <a href="/contact" class="btn btn-primary">Contact</a>
       </div>
     </div>
   </header>
 
-  <!-- Notification Banner / Flash Message -->
+  <!-- Notification Banner / Privacy & Quality Notice -->
   <div class="notification-bar" id="notification-bar">
     <div class="notification-content">
-      <span class="notification-icon">🚀</span>
-      <span class="notification-text"><strong>Pro Tip:</strong> Dynamic QR codes allow updating your destination link
-        anytime without reprinting your flyers or packaging!</span>
+      <span class="notification-icon">🛡️</span>
+      <span class="notification-text"><strong>Privacy-First Client-Side Engine:</strong> All QR codes, Wi-Fi
+        credentials, and vCards are rendered locally in your browser—never uploaded to external servers and never
+        expire.</span>
     </div>
-    <button class="notification-close" id="notification-close">&times;</button>
-  </div>
-
-  <!-- Top Leaderboard Ad Slot (728x90 Desktop / 320x50 Mobile Responsive) -->
-  <div class="ad-banner-wrapper top-ad-banner">
-    <div class="ad-label">ADVERTISEMENT</div>
-    <div class="ad-slot ad-leaderboard">
-      <!-- Google AdSense Unit -->
-      <!--
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="1234567890"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      -->
-      <div class="ad-placeholder">
-        <span class="ad-placeholder-icon">📢</span>
-        <span>Google AdSense Leaderboard Slot (728x90 / Responsive)</span>
-      </div>
-    </div>
+    <button class="notification-close" id="notification-close" aria-label="Dismiss notice">&times;</button>
   </div>
 
   <!-- Trust & Value Proposition Bar (Addresses Top User Search Concerns: Free, No Signup, No Expiration) -->
@@ -362,25 +327,7 @@
           <div class="type-selector-section">
             <div class="section-label-row">
               <label class="section-label">Select QR Code Type</label>
-              <div class="qr-mode-switch">
-                <span class="mode-label">Static</span>
-                <label class="switch" title="Toggle Dynamic QR code for analytics and destination editing">
-                  <input type="checkbox" id="dynamic-qr-toggle">
-                  <span class="slider round"></span>
-                </label>
-                <span class="mode-label pro-tag">Dynamic <span class="badge-mini">PRO</span></span>
-              </div>
-            </div>
-
-            <!-- Dynamic QR Banner when toggled -->
-            <div class="dynamic-alert hidden" id="dynamic-alert-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
-              <div>
-                <strong>Dynamic Mode Activated:</strong> Redirects through <code>qr.getmeaqrcode.com/x7K9</code>. You
-                can change destination URL, track total scans, and see real-time location analytics.
-              </div>
+              <span class="seo-pill" style="margin-bottom:0; font-size:0.7rem;">Permanent • Direct Encoding</span>
             </div>
 
             <!-- Categories Buttons -->
@@ -780,6 +727,35 @@
               </div>
             </div>
 
+            <!-- Accordion 6: Error Correction Level (ISO/IEC 18004) -->
+            <div class="accordion-item">
+              <button class="accordion-header" type="button">
+                <span class="acc-title"><span class="acc-icon">🛡️</span> Error Correction &amp; Fault Tolerance</span>
+                <span class="acc-arrow">▾</span>
+              </button>
+              <div class="accordion-body">
+                <p class="group-subtitle" style="margin-bottom:0.75rem;">Choose Reed-Solomon data recovery capacity. Higher levels survive surface scratches or logos.</p>
+                <div class="ec-level-grid" id="ec-level-presets">
+                  <button type="button" class="ec-chip" data-ec="L">
+                    <strong>Level L (7%)</strong>
+                    <span>Low Density</span>
+                  </button>
+                  <button type="button" class="ec-chip active" data-ec="M">
+                    <strong>Level M (15%)</strong>
+                    <span>Standard Print</span>
+                  </button>
+                  <button type="button" class="ec-chip" data-ec="Q">
+                    <strong>Level Q (25%)</strong>
+                    <span>Outdoor / Packaging</span>
+                  </button>
+                  <button type="button" class="ec-chip" data-ec="H">
+                    <strong>Level H (30%)</strong>
+                    <span>Logo Safe Max</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -899,12 +875,12 @@
               </div>
             </div>
 
-            <!-- Quick Scan Simulator Button -->
-            <button class="btn-scan-test" id="btn-scan-test" title="Verify if this QR code decodes properly">
+            <!-- Readability Audit & Print Size Calculator Button -->
+            <button class="btn-scan-test" id="btn-scan-test" title="Inspect matrix specs and calculate minimum print size">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M9 12h6" />
               </svg>
-              Test Scan Decoder
+              Inspect Matrix &amp; Print Size
             </button>
           </div>
 
@@ -968,26 +944,7 @@
           <div class="guarantee-box">
             <span class="shield-icon">🛡️</span>
             <span><strong>ISO/IEC 18004 Compliant:</strong> Guaranteed readable by all camera scanners including iOS
-              Camera, Google Lens, and WeChat.</span>
-          </div>
-
-          <!-- Sidebar Google AdSense Unit (300x250 Medium Rectangle - High RPM) -->
-          <div class="ad-banner-wrapper sidebar-ad-banner">
-            <div class="ad-label">SPONSORED</div>
-            <div class="ad-slot ad-medium-rectangle">
-              <!--
-              <ins class="adsbygoogle"
-                   style="display:inline-block;width:300px;height:250px"
-                   data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-                   data-ad-slot="9876543210"></ins>
-              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-              -->
-              <div class="ad-placeholder medium-rect">
-                <span class="ad-placeholder-icon">🎯</span>
-                <span>Google AdSense Rectangle Slot (300x250)</span>
-                <span class="ad-hint">Prime Viewability Location</span>
-              </div>
-            </div>
+              Camera, Google Lens, and Android devices.</span>
           </div>
         </div>
       </aside>
@@ -995,66 +952,136 @@
     </div>
   </main>
 
-  <!-- Ad Slot 3: Mid-Content Horizontal Banner (728x90 Desktop / 320x50 Mobile Responsive) -->
-  <div class="ad-banner-wrapper mid-ad-banner">
-    <div class="ad-label">SPONSORED ADVERTISEMENT</div>
-    <div class="ad-slot ad-leaderboard">
-      <!--
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="3344556677"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      -->
-      <div class="ad-placeholder">
-        <span class="ad-placeholder-icon">📢</span>
-        <span>Google AdSense Mid-Content Banner (728x90 / Responsive)</span>
-        <span class="ad-hint">High Viewability Placement Between Generator Tool & Educational Guide</span>
-      </div>
-    </div>
-  </div>
-
   <!-- SEO Semantic Content & Marketing Section (Google Indexation Engine) -->
   <section class="seo-content-section" id="learn-more">
     <div class="seo-container">
 
       <!-- Section 1: Value Proposition & Feature Highlights -->
       <div class="seo-header text-center">
-        <span class="seo-pill">Enterprise Quality • 100% Free</span>
-        <h2>Why Millions Choose GetMeAQRCode</h2>
-        <p class="seo-lead">The modern all-in-one platform for creating branded, trackable, and scannable QR codes for
-          print, packaging, and digital campaigns.</p>
+        <span class="seo-pill">Open Standards • 100% Free Forever</span>
+        <h2>Why Creators &amp; Businesses Choose GetMeAQRCode</h2>
+        <p class="seo-lead">A privacy-first, zero-registration studio for creating branded, permanent, and print-ready QR
+          codes for packaging, hospitality, events, and digital marketing campaigns.</p>
       </div>
 
       <div class="seo-features-grid">
         <div class="seo-feature-card">
           <div class="feature-icon">💎</div>
-          <h3>Infinite Vector SVG & 4K Print Exports</h3>
+          <h3>Infinite Vector SVG &amp; 4K Print Exports</h3>
           <p>Export your designs in scalable Vector SVG, print-ready PDF, or ultra-HD 4096px PNG. Perfect for business
-            cards, restaurant menus, packaging, and giant outdoor billboards with zero pixelation.</p>
+            cards, restaurant menus, packaging, and outdoor signage with zero pixelation.</p>
         </div>
 
         <div class="seo-feature-card">
           <div class="feature-icon">🛡️</div>
           <h3>Guaranteed Scannability (ISO/IEC 18004)</h3>
-          <p>Never worry about failed scans. Our built-in real-time WCAG contrast checker and automated Error Correction
-            booster (Level H 30%) guarantee effortless scanning on iOS, Android, and Google Lens.</p>
+          <p>Never worry about failed scans. Our built-in real-time WCAG contrast checker, print distance calculator,
+            and Reed-Solomon Level H (30%) error correction ensure reliable scanning on iOS and Android.</p>
         </div>
 
         <div class="seo-feature-card">
           <div class="feature-icon">✨</div>
-          <h3>AI-Powered Generative Art Studio</h3>
-          <p>Transform standard black-and-white grids into breathtaking artistic QR codes. Choose from Cyberpunk,
-            Watercolor, Anime, 3D Isometric, and Luxury Gold styles to boost scan rates by up to 80%.</p>
+          <h3>Generative Art Studio</h3>
+          <p>Transform standard black-and-white grids into distinctive styled QR artwork. Choose from Cyberpunk,
+            Watercolor, Anime, 3D Isometric, and Luxury Gold themes while preserving corner finder contrast.</p>
         </div>
 
         <div class="seo-feature-card">
-          <div class="feature-icon">📊</div>
-          <h3>Dynamic QR Codes & Real-Time Analytics</h3>
-          <p>Need to update your link after printing 5,000 flyers? With Dynamic QR codes, change destination links
-            anytime without reprinting, and track real-time scans, cities, countries, and device types.</p>
+          <div class="feature-icon">📈</div>
+          <h3>Built-In UTM Campaign Attribution</h3>
+          <p>Measure print-to-digital marketing ROI in Google Analytics without paying monthly subscription fees. Attach
+            <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> tags directly inside Website
+            URL codes.</p>
+        </div>
+      </div>
+
+      <!-- Featured Multi-Page Guides & Tutorials -->
+      <div class="seo-guides-preview mt-5">
+        <div class="seo-header text-center">
+          <span class="seo-pill">Knowledge Base &amp; Tutorials</span>
+          <h2>In-Depth QR Code Guides &amp; Best Practices</h2>
+          <p class="seo-lead">Explore our technical manuals, marketing playbooks, and troubleshooting checklists written for
+            developers, designers, and small business owners.</p>
+        </div>
+
+        <div class="guides-hub-grid">
+          <a href="/how-qr-codes-work" class="guide-feature-card">
+            <div>
+              <span class="guide-cat">Engineering &amp; Standards</span>
+              <h3>How QR Codes Work: ISO/IEC 18004, Finder Grids &amp; Reed-Solomon Math</h3>
+              <p>A complete technical breakdown of 2D matrix encoding, 1:1:3:1:1 finder geometry, mask patterns, and how
+                error correction recovers damaged modules.</p>
+            </div>
+            <div class="guide-card-footer">
+              <span>7 min read</span>
+              <span class="read-more">Read Guide →</span>
+            </div>
+          </a>
+
+          <a href="/wifi-qr-code-guide" class="guide-feature-card">
+            <div>
+              <span class="guide-cat">Hospitality &amp; Setup</span>
+              <h3>Wi-Fi QR Code Guide: Syntax, WPA3 Security &amp; Guest Network Setup</h3>
+              <p>Learn how to generate safe 1-tap Wi-Fi login plaques for Airbnbs, cafes, and offices, escape special
+                characters, and fix connection errors.</p>
+            </div>
+            <div class="guide-card-footer">
+              <span>6 min read</span>
+              <span class="read-more">Read Guide →</span>
+            </div>
+          </a>
+
+          <a href="/vcard-qr-code-guide" class="guide-feature-card">
+            <div>
+              <span class="guide-cat">Networking &amp; Print</span>
+              <h3>vCard 3.0 Digital Business Card Guide: Formatting &amp; Print Sizing</h3>
+              <p>Master vCard 3.0 vs. MeCard payloads, keep contact cards compact enough for 2.5 cm print squares, and
+                ensure 1-tap iOS/Android address book imports.</p>
+            </div>
+            <div class="guide-card-footer">
+              <span>6 min read</span>
+              <span class="read-more">Read Guide →</span>
+            </div>
+          </a>
+
+          <a href="/qr-code-marketing-guide" class="guide-feature-card">
+            <div>
+              <span class="guide-cat">Business &amp; Growth</span>
+              <h3>QR Code Marketing Strategy: Packaging, Menus &amp; UTM ROI Tracking</h3>
+              <p>Practical tactics for increasing offline-to-online scan rates using benefit-driven CTAs, clean landing
+                pages, and Google Analytics UTM attribution.</p>
+            </div>
+            <div class="guide-card-footer">
+              <span>8 min read</span>
+              <span class="read-more">Read Guide →</span>
+            </div>
+          </a>
+
+          <a href="/print-design-best-practices" class="guide-feature-card">
+            <div>
+              <span class="guide-cat">Commercial Print</span>
+              <h3>Print Design Standards: The 10:1 Rule, Quiet Zones &amp; Vector Exports</h3>
+              <p>Prevent costly print reprints by mastering viewing distance math, 4-module quiet zones, WCAG color
+                contrast, and SVG vs. 300 DPI PNG prepress rules.</p>
+            </div>
+            <div class="guide-card-footer">
+              <span>7 min read</span>
+              <span class="read-more">Read Guide →</span>
+            </div>
+          </a>
+
+          <a href="/guides" class="guide-feature-card">
+            <div>
+              <span class="guide-cat">Complete Index</span>
+              <h3>Browse All QR Code Guides &amp; Troubleshooting Checklists</h3>
+              <p>Visit the full editorial library for format specifications, scanner compatibility tables, and interactive
+                deep-links into every QR generator template.</p>
+            </div>
+            <div class="guide-card-footer">
+              <span>All Tutorials</span>
+              <span class="read-more">Open Library →</span>
+            </div>
+          </a>
         </div>
       </div>
 
@@ -1191,18 +1218,16 @@
               </div>
 
               <div class="type-explanation-card">
-                <h4>Dynamic QR Codes (Editable &amp; Trackable for Business Marketing)</h4>
-                <p>In a dynamic QR code, the code encodes a lightweight, managed redirect URL (such as
-                  <code>qr.getmeaqrcode.com/x7K9</code>). When a customer scans the code, our ultra-fast edge servers
-                  resolve the link in under 50 milliseconds and forward the visitor to your target web page or document.
-                  This unlocks two enterprise-grade superpowers for modern marketing campaigns:</p>
+                <h4>Dynamic QR Codes (How Redirects &amp; Tracking Work)</h4>
+                <p>In a dynamic QR system, the code encodes a short redirect URL (for example,
+                  <code>yourdomain.com/go/menu</code>) rather than the final destination. When scanned, a redirect server
+                  forwards the visitor to your target page. This architecture provides two common marketing capabilities:</p>
                 <ul>
-                  <li><strong>Post-Print Editability:</strong> You can change the destination website URL, upload a
-                    refreshed restaurant menu PDF, or reroute seasonal promotional offers anytime without having to
-                    reprint your physical marketing materials.</li>
-                  <li><strong>Real-Time Analytics &amp; Attribution:</strong> Track total scan volume, unique visitor
-                    counts, geographical scan locations (country and city), smartphone operating systems (iOS vs.
-                    Android), and time-of-day engagement to measure marketing return on investment (ROI).</li>
+                  <li><strong>Post-Print Editability:</strong> By pointing a static GetMeAQRCode link to a redirect path
+                    on <em>your own domain</em>, you keep full ownership and can change the target page anytime without
+                    paying third-party QR fees.</li>
+                  <li><strong>Free UTM Attribution:</strong> Enable our built-in UTM parameters under Website URL to
+                    measure offline print campaigns, cities, and device types inside Google Analytics for $0.</li>
                 </ul>
               </div>
             </div>
@@ -1450,13 +1475,15 @@
 
           <div class="faq-item">
             <button class="faq-question">
-              <span>Can I edit my destination URL after the QR code is printed?</span>
+              <span>Can I track scans or edit my URL after printing a QR code?</span>
               <span class="faq-toggle">+</span>
             </button>
             <div class="faq-answer">
-              <p>Yes, by enabling <strong>Dynamic Mode</strong>. Dynamic QR codes route through a managed shortlink,
-                giving you the flexibility to update destination links, switch PDF documents, or pause campaigns at any
-                time without needing to reprint your materials.</p>
+              <p>Static QR codes embed your destination directly into the pattern so they work forever without relying on
+                external servers. To measure marketing performance in Google Analytics, toggle our built-in
+                <strong>UTM Campaign Parameters</strong> under Website Link before generating. If you think you may need
+                to change the destination after printing, point the QR code to a redirect URL on your own domain (such as
+                <code>yourdomain.com/promo</code>) that you control.</p>
             </div>
           </div>
 
@@ -1505,142 +1532,74 @@
 
   <!-- MODALS -->
 
-  <!-- Modal 0: Download Preparation & Sponsored Ad Interstitial -->
-  <div class="modal-backdrop hidden" id="download-ad-modal">
-    <div class="modal-window">
-      <div class="modal-header">
-        <div>
-          <h3>✨ Preparing Your High-Res QR Code</h3>
-          <p class="modal-subtitle">Rendering vector paths and packaging modules...</p>
-        </div>
-        <button class="modal-close" data-close="download-ad-modal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="download-countdown-box">
-          <div class="countdown-spinner"></div>
-          <p class="countdown-text" id="countdown-timer-text">Download starts automatically in <strong>3</strong>
-            seconds...</p>
-        </div>
-
-        <!-- AdSense Modal Display Ad Unit -->
-        <div class="ad-banner-wrapper modal-ad-banner mt-3">
-          <div class="ad-label">ADVERTISEMENT</div>
-          <div class="ad-slot ad-modal-slot">
-            <!--
-            <ins class="adsbygoogle"
-                 style="display:block"
-                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-                 data-ad-slot="5544332211"
-                 data-ad-format="rectangle"></ins>
-            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-            -->
-            <div class="ad-placeholder modal-rect">
-              <span class="ad-placeholder-icon">🚀</span>
-              <span>Google AdSense Interstitial Unit</span>
-              <span class="ad-hint">Maximum Click-Through & Impression RPM</span>
-            </div>
-          </div>
-        </div>
-
-        <button class="btn btn-primary full-width mt-3" id="btn-instant-download">
-          Download File Immediately
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 1: Test Scan Decoder Result -->
+  <!-- Modal 1: ISO/IEC 18004 Technical Audit & Print Distance Calculator -->
   <div class="modal-backdrop hidden" id="scan-test-modal">
-    <div class="modal-window">
-      <div class="modal-header">
-        <h3>🔍 Scan Verification Result</h3>
-        <button class="modal-close" data-close="scan-test-modal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="scan-verified-card">
-          <div class="verified-icon">✓</div>
-          <h4>QR Code Successfully Decoded</h4>
-          <p class="verified-type" id="test-result-type">Type: Website URL</p>
-          <div class="decoded-payload-box" id="test-result-payload"></div>
-          <p class="scannability-note">Camera confidence: <strong>99.8%</strong>. No contrast or module clipping issues
-            detected.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 2: SaaS Pricing & Monetization Plans -->
-  <div class="modal-backdrop hidden" id="pricing-modal">
     <div class="modal-window modal-lg">
       <div class="modal-header">
         <div>
-          <h3>Simple, Transparent SaaS Pricing</h3>
-          <p class="modal-subtitle">Start free, upgrade as your business and scan volume grow.</p>
+          <h3>🔍 ISO/IEC 18004 Readability Audit &amp; Print Calculator</h3>
+          <p class="modal-subtitle">Live technical verification of your active QR code matrix and print sizing.</p>
         </div>
-        <button class="modal-close" data-close="pricing-modal">&times;</button>
+        <button class="modal-close" data-close="scan-test-modal">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="pricing-cards-grid">
-          <!-- Free Plan -->
-          <div class="pricing-card">
-            <div class="plan-header">
-              <h4>Free Starter</h4>
-              <p>For individuals & basic personal needs</p>
-              <div class="price-val">$0 <span>/ month</span></div>
-            </div>
-            <ul class="plan-features">
-              <li>✓ Unlimited Static QR Codes</li>
-              <li>✓ High-res PNG & JPG Downloads</li>
-              <li>✓ Basic Frame Badges & Colors</li>
-              <li>✓ 3 Free AI Art Generations</li>
-              <li>✗ No Dynamic URL Editing</li>
-              <li>✗ No Scan Analytics</li>
-            </ul>
-            <button class="btn btn-outline full-width">Current Plan</button>
+        <div class="audit-metrics-grid">
+          <div class="audit-metric-card">
+            <span class="audit-metric-label">Matrix Size</span>
+            <span class="audit-metric-value" id="audit-matrix-size">29 × 29</span>
+            <span class="audit-metric-sub">Grid Modules</span>
           </div>
-
-          <!-- Starter Plan -->
-          <div class="pricing-card popular">
-            <div class="popular-ribbon">MOST POPULAR</div>
-            <div class="plan-header">
-              <h4>Pro Business</h4>
-              <p>For creators, marketers & growing brands</p>
-              <div class="price-val">$9.99 <span>/ month</span></div>
-            </div>
-            <ul class="plan-features">
-              <li>✓ <strong>Unlimited Dynamic QR Codes</strong></li>
-              <li>✓ <strong>Edit Destinations Post-Print</strong></li>
-              <li>✓ Real-Time Scan Analytics & Geo-Map</li>
-              <li>✓ Vector Print Exports (SVG & PDF)</li>
-              <li>✓ 100 AI Art QR Generations/mo</li>
-              <li>✓ Custom Logo Embedding & Watermark Free</li>
-            </ul>
-            <button class="btn btn-primary full-width">Upgrade to Pro</button>
+          <div class="audit-metric-card">
+            <span class="audit-metric-label">Encoded Size</span>
+            <span class="audit-metric-value" id="audit-payload-bytes">24 bytes</span>
+            <span class="audit-metric-sub">UTF-8 Payload</span>
           </div>
+          <div class="audit-metric-card">
+            <span class="audit-metric-label">Error Correction</span>
+            <span class="audit-metric-value" id="audit-ec-level">M</span>
+            <span class="audit-metric-sub">Reed-Solomon</span>
+          </div>
+          <div class="audit-metric-card">
+            <span class="audit-metric-label">Contrast Ratio</span>
+            <span class="audit-metric-value" id="audit-contrast-ratio">18.1:1</span>
+            <span class="audit-metric-sub">Min Required: 3.5:1</span>
+          </div>
+        </div>
 
-          <!-- Enterprise Plan -->
-          <div class="pricing-card">
-            <div class="plan-header">
-              <h4>Enterprise</h4>
-              <p>For marketing agencies & enterprises</p>
-              <div class="price-val">$29.99 <span>/ month</span></div>
+        <p class="verified-type" id="test-result-type">Type: Website Link</p>
+        <div class="decoded-payload-box" id="test-result-payload"></div>
+
+        <!-- Interactive Print Distance Calculator -->
+        <div class="print-calc-card mt-4">
+          <h4>📐 Physical Print Size Calculator (10:1 ISO Distance Formula)</h4>
+          <p class="scannability-note" style="margin-bottom:0.85rem;">Enter how far away customers will stand when scanning your flyer, poster, or storefront sign.</p>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="calc-distance-input">Expected Scanning Distance</label>
+              <input type="number" id="calc-distance-input" value="30" min="5" max="5000">
             </div>
-            <ul class="plan-features">
-              <li>✓ Everything in Pro Business</li>
-              <li>✓ <strong>Custom Domain (CNAME white-label)</strong></li>
-              <li>✓ Unlimited AI Generations</li>
-              <li>✓ Bulk QR Generator (CSV import)</li>
-              <li>✓ Rest API Access & Webhooks</li>
-              <li>✓ Dedicated 99.99% SLA Uptime</li>
-            </ul>
-            <button class="btn btn-outline full-width">Contact Sales</button>
+            <div class="form-group" style="min-width: 140px;">
+              <label for="calc-unit-select">Unit</label>
+              <select id="calc-unit-select">
+                <option value="cm" selected>Centimeters (cm)</option>
+                <option value="m">Meters (m)</option>
+                <option value="in">Inches (in)</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result-banner">
+            <div>
+              <strong>Minimum Safe Print Size:</strong>
+              <div class="calc-result-highlight" id="calc-result-text">3.0 × 3.0 cm (1.18 in)</div>
+            </div>
+            <span class="scannability-note" id="calc-dpi-text">Recommended export: Vector SVG or ≥ 1024px PNG (300 DPI)</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal 3: Saved QRs Drawer / History -->
+  <!-- Modal 2: Saved QRs Drawer / History -->
   <div class="modal-backdrop hidden" id="history-modal">
     <div class="modal-window">
       <div class="modal-header">
@@ -1655,123 +1614,71 @@
     </div>
   </div>
 
-  <!-- Modal 4: Interactive Analytics Dashboard (SaaS View) -->
-  <div class="modal-backdrop hidden" id="analytics-modal">
-    <div class="modal-window modal-xl">
-      <div class="modal-header">
-        <div>
-          <h3>📊 Real-Time Dynamic QR Analytics</h3>
-          <p class="modal-subtitle">Tracking Campaign: <strong>Spring 2026 Marketing Flyer</strong>
-            (<code>qr.getmeaqrcode.com/x7K9</code>)</p>
-        </div>
-        <button class="modal-close" data-close="analytics-modal">&times;</button>
+  <!-- Multi-Column Editorial & Trust Footer -->
+  <footer class="app-footer">
+    <div class="footer-grid-expanded">
+      <div class="footer-col">
+        <a href="/" class="brand">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M14 20h7"></path>
+              <path d="M20 14v7"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span></span>
+            <span class="brand-tagline">Privacy-First QR Code Studio</span>
+          </div>
+        </a>
+        <p>Free, client-side ISO/IEC 18004 QR code generator with vector SVG export, custom brand logos, WCAG contrast
+          verification, and technical documentation. Zero sign-ups, zero tracking, zero expiration.</p>
       </div>
-      <div class="modal-body">
-        <!-- Stats KPI Cards -->
-        <div class="kpi-cards-grid">
-          <div class="kpi-card">
-            <span class="kpi-title">Total Scans</span>
-            <span class="kpi-num" id="kpi-total-scans">14,892</span>
-            <span class="kpi-trend positive">↑ +24.8% this week</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-title">Unique Visitors</span>
-            <span class="kpi-num" id="kpi-unique-visitors">11,430</span>
-            <span class="kpi-trend positive">↑ +18.2% vs last month</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-title">Top Operating System</span>
-            <span class="kpi-num">iOS (68.4%)</span>
-            <span class="kpi-trend">iPhone 14 / 15 / 16 Camera</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-title">Top Country</span>
-            <span class="kpi-num">United States (52%)</span>
-            <span class="kpi-trend">Followed by UK & Germany</span>
-          </div>
-        </div>
 
-        <!-- Charts Grid -->
-        <div class="analytics-charts-grid mt-4">
-          <div class="chart-box">
-            <h4>Scans Over Time (Last 14 Days)</h4>
-            <div class="chart-canvas-container">
-              <canvas id="timeline-chart" height="180"></canvas>
-            </div>
-          </div>
-          <div class="chart-box">
-            <h4>Device & OS Distribution</h4>
-            <div class="chart-canvas-container">
-              <canvas id="devices-chart" height="180"></canvas>
-            </div>
-          </div>
-        </div>
+      <div class="footer-col">
+        <h4>Tools &amp; Formats</h4>
+        <ul>
+          <li><a href="/">QR Code Generator</a></li>
+          <li><a href="/?type=wifi">Wi-Fi QR Code Maker</a></li>
+          <li><a href="/?type=vcard">vCard Business Card Maker</a></li>
+          <li><a href="/?type=whatsapp">WhatsApp QR Generator</a></li>
+          <li><a href="/?tab=ai">Generative Art QR Studio</a></li>
+        </ul>
+      </div>
 
-        <!-- Top Cities Table -->
-        <div class="analytics-table-box mt-4">
-          <h4>Top Scanning Geographies</h4>
-          <table class="analytics-table">
-            <thead>
-              <tr>
-                <th>City, Country</th>
-                <th>Scans</th>
-                <th>Unique Visitors</th>
-                <th>Conversion</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>New York, United States</td>
-                <td>4,120</td>
-                <td>3,280</td>
-                <td>79.6%</td>
-              </tr>
-              <tr>
-                <td>London, United Kingdom</td>
-                <td>2,840</td>
-                <td>2,210</td>
-                <td>77.8%</td>
-              </tr>
-              <tr>
-                <td>Berlin, Germany</td>
-                <td>1,930</td>
-                <td>1,510</td>
-                <td>78.2%</td>
-              </tr>
-              <tr>
-                <td>San Francisco, United States</td>
-                <td>1,420</td>
-                <td>1,120</td>
-                <td>78.8%</td>
-              </tr>
-              <tr>
-                <td>Toronto, Canada</td>
-                <td>980</td>
-                <td>780</td>
-                <td>79.5%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="footer-col">
+        <h4>Guides &amp; Documentation</h4>
+        <ul>
+          <li><a href="/guides">All Guides &amp; Tutorials</a></li>
+          <li><a href="/how-qr-codes-work">How QR Codes Work (ISO 18004)</a></li>
+          <li><a href="/wifi-qr-code-guide">Wi-Fi QR Setup &amp; Security</a></li>
+          <li><a href="/vcard-qr-code-guide">vCard 3.0 Networking Guide</a></li>
+          <li><a href="/qr-code-marketing-guide">QR Marketing &amp; UTM Tracking</a></li>
+          <li><a href="/print-design-best-practices">Commercial Print &amp; 10:1 Rule</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company &amp; Legal</h4>
+        <ul>
+          <li><a href="/about">About GetMeAQRCode</a></li>
+          <li><a href="/contact">Contact &amp; Support</a></li>
+          <li><a href="/contact#abuse">Report Phishing / Abuse</a></li>
+          <li><a href="/privacy">Privacy Policy (GDPR / CCPA)</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
       </div>
     </div>
-  </div>
 
-  <!-- Legal Footer with Mandatory Denso Wave Attribution -->
-  <footer class="app-footer">
-    <div class="footer-container">
-      <div class="footer-left">
-        <p>© 2026 GetMeAQRCode. All rights reserved.</p>
-        <p class="denso-attribution">
-          <strong>Legal Notice:</strong> QR Code is a registered trademark of <strong>DENSO WAVE INCORPORATED</strong>.
-        </p>
-      </div>
-      <div class="footer-links">
-        <a href="#terms">Terms of Service</a>
-        <a href="#privacy">Privacy Policy (GDPR / CCPA)</a>
-        <a href="#abuse">Report Phishing / Abuse</a>
-        <a href="#api">API Documentation</a>
-      </div>
+    <div class="footer-bottom">
+      <p>© 2026 GetMeAQRCode. All rights reserved.</p>
+      <p class="denso-attribution">
+        <strong>Legal Notice:</strong> QR Code is a registered trademark of <strong>DENSO WAVE INCORPORATED</strong>.
+      </p>
     </div>
   </footer>
 
@@ -1780,7 +1687,6 @@
   <script src="js/renderer.js"></script>
   <script src="js/payloads.js"></script>
   <script src="js/ai-generator.js"></script>
-  <script src="js/analytics-mock.js"></script>
   <script src="js/app.js"></script>
 </body>
 

@@ -6,13 +6,11 @@
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "X-XSS-Protection", "value": "1; mode=block" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     },
     {
-      "source": "/",
+      "source": "/(guides|how-qr-codes-work|wifi-qr-code-guide|vcard-qr-code-guide|qr-code-marketing-guide|print-design-best-practices|about|contact|privacy|terms)?",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" }
       ]
@@ -30,7 +28,13 @@
       ]
     },
     {
-      "source": "/(.*).(png|jpg|jpeg|svg|ico|webp|txt|xml)",
+      "source": "/(ads.txt|robots.txt|sitemap.xml)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+      ]
+    },
+    {
+      "source": "/(.*).(png|jpg|jpeg|svg|ico|webp)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" }
       ]

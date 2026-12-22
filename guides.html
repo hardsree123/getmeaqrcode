@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Guides, Technical Manuals &amp; Best Practices — GetMeAQRCode</title>
+  <meta name="description"
+    content="Explore practical guides on ISO/IEC 18004 QR encoding, Wi-Fi QR setup, vCard 3.0 business cards, UTM marketing attribution, and commercial print sizing rules.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://getmeaqrcode.com/guides">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://getmeaqrcode.com/guides">
+  <meta property="og:title" content="QR Code Guides &amp; Technical Knowledge Base — GetMeAQRCode">
+  <meta property="og:description"
+    content="Learn how QR codes work under the hood, configure WPA3 Wi-Fi plaques, design scannable vCards, and avoid common print scan failures.">
+  <meta property="og:image" content="https://getmeaqrcode.com/og-preview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('qr_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) { }
+    })();
+  </script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4476156192268294"
+    crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><path d='M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm13-2h3v3h-3zm-5 5h3v3h-3zm3 0h3v3h-3zm2-2h3v3h-3zm-5-3h3v3h-3z'/></svg>">
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="header-container">
+      <a href="/" class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M14 20h7"></path>
+            <path d="M20 14v7"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span></span>
+          <span class="brand-tagline">Free ISO/IEC 18004 QR Studio</span>
+        </div>
+      </a>
+
+      <nav class="header-nav">
+        <a class="nav-link" href="/">Generator</a>
+        <a class="nav-link active" href="/guides">Guides</a>
+        <a class="nav-link" href="/about">About</a>
+        <a class="nav-link" href="/contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path
+              d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a href="/" class="btn btn-primary">Open Generator</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="editorial-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <span>Guides &amp; Knowledge Base</span>
+    </nav>
+
+    <section class="article-hero">
+      <span class="seo-pill">GetMeAQRCode Editorial Library</span>
+      <h1>QR Code Engineering, Marketing &amp; Print Guides</h1>
+      <p class="hero-subtitle">Everything designers, marketers, small business owners, and developers need to build
+        reliable, high-converting QR code experiences across physical print and digital screens.</p>
+      <div class="article-meta-bar">
+        <span><strong>Articles Available:</strong> 5 Deep-Dive Manuals</span>
+        <span><strong>Maintained By:</strong> GetMeAQRCode Editorial Team</span>
+        <span><strong>Last Curated:</strong> December 22, 2026</span>
+      </div>
+    </section>
+
+    <section class="guides-hub-grid">
+      <a href="/how-qr-codes-work" class="guide-feature-card">
+        <div>
+          <span class="guide-cat">Engineering &amp; Standards</span>
+          <h3>How QR Codes Work: ISO/IEC 18004, Finder Grids &amp; Reed-Solomon Error Correction</h3>
+          <p>Explore the anatomy of a 2D QR matrix, from 1:1:3:1:1 finder patterns and timing lines to byte encoding,
+            data masking, and why Level H lets you place logos safely in the center.</p>
+        </div>
+        <div class="guide-card-footer">
+          <span>Updated Dec 2026 • 7 min read</span>
+          <span class="read-more">Read Guide →</span>
+        </div>
+      </a>
+
+      <a href="/wifi-qr-code-guide" class="guide-feature-card">
+        <div>
+          <span class="guide-cat">Hospitality &amp; Networking</span>
+          <h3>Wi-Fi QR Code Setup Guide: Syntax, Special Characters, WPA3 Security &amp; Fixes</h3>
+          <p>Step-by-step instructions for Airbnb hosts, hotels, offices, and cafes. Covers the exact WIFI URI string
+            format, escaping semicolons, guest VLAN isolation, and iOS/Android troubleshooting.</p>
+        </div>
+        <div class="guide-card-footer">
+          <span>Updated Dec 2026 • 6 min read</span>
+          <span class="read-more">Read Guide →</span>
+        </div>
+      </a>
+
+      <a href="/vcard-qr-code-guide" class="guide-feature-card">
+        <div>
+          <span class="guide-cat">Networking &amp; Print</span>
+          <h3>vCard 3.0 Digital Business Cards: Compatibility, Layout Sizing &amp; Field Optimization</h3>
+          <p>Compare vCard 3.0 vs. 4.0 vs. MeCard, learn how character count inflates grid density on 85 × 55 mm
+            business cards, and ensure instant one-tap address book saves on both iOS and Android.</p>
+        </div>
+        <div class="guide-card-footer">
+          <span>Updated Dec 2026 • 6 min read</span>
+          <span class="read-more">Read Guide →</span>
+        </div>
+      </a>
+
+      <a href="/qr-code-marketing-guide" class="guide-feature-card">
+        <div>
+          <span class="guide-cat">Marketing &amp; Attribution</span>
+          <h3>QR Code Business Marketing: Packaging, Contactless Menus &amp; Free UTM ROI Tracking</h3>
+          <p>Learn how retail brands and restaurants convert physical foot traffic using custom CTA badges, fast mobile
+            landing pages, own-domain redirects, and Google Analytics UTM parameters.</p>
+        </div>
+        <div class="guide-card-footer">
+          <span>Updated Dec 2026 • 8 min read</span>
+          <span class="read-more">Read Guide →</span>
+        </div>
+      </a>
+
+      <a href="/print-design-best-practices" class="guide-feature-card">
+        <div>
+          <span class="guide-cat">Prepress &amp; Design</span>
+          <h3>Commercial Print Best Practices: The 10:1 Rule, Quiet Zones &amp; Vector SVG vs. 300 DPI PNG</h3>
+          <p>Eliminate costly print failures. Includes a complete distance-to-size chart, WCAG contrast ratios,
+            inverted color pitfalls, and a 7-point prepress checklist before going to print.</p>
+        </div>
+        <div class="guide-card-footer">
+          <span>Updated Dec 2026 • 7 min read</span>
+          <span class="read-more">Read Guide →</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="article-shell article-prose mt-5">
+      <h2>Quick Format Reference Matrix</h2>
+      <p>Choosing the right QR payload schema ensures native smartphone cameras trigger the exact action your user
+        expects—whether opening Safari/Chrome, joining Wi-Fi, or saving a contact.</p>
+      <div class="comparison-table-wrapper">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Use Case</th>
+              <th>URI / Schema Format</th>
+              <th>Recommended Error Correction</th>
+              <th>Direct Studio Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Website / Campaign Link</strong></td>
+              <td><code>https://example.com/?utm_source=qr</code></td>
+              <td>Level M (15%) or H (with logo)</td>
+              <td><a href="/?type=url">Open URL Maker →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Guest Wi-Fi Login</strong></td>
+              <td><code>WIFI:T:WPA;S:Network;P:Pass;;</code></td>
+              <td>Level M (15%)</td>
+              <td><a href="/?type=wifi">Open Wi-Fi Maker →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Digital Business Card</strong></td>
+              <td><code>BEGIN:VCARD\nVERSION:3.0...</code></td>
+              <td>Level M (keeps small cards sparse)</td>
+              <td><a href="/?type=vcard">Open vCard Maker →</a></td>
+            </tr>
+            <tr>
+              <td><strong>WhatsApp Direct Chat</strong></td>
+              <td><code>https://wa.me/15551234567?text=...</code></td>
+              <td>Level Q (25%) or H (30%)</td>
+              <td><a href="/?type=whatsapp">Open WhatsApp Maker →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Crypto Payment Address</strong></td>
+              <td><code>bitcoin:bc1q...?amount=0.01</code></td>
+              <td>Level Q (25%) or H (30%)</td>
+              <td><a href="/?type=crypto">Open Crypto Maker →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-grid-expanded">
+      <div class="footer-col">
+        <a href="/" class="brand">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M14 20h7"></path>
+              <path d="M20 14v7"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">GetMeA<span style="color:var(--primary)">QRCode</span></span>
+            <span class="brand-tagline">Privacy-First QR Code Studio</span>
+          </div>
+        </a>
+        <p>Free, client-side ISO/IEC 18004 QR code generator with vector SVG export, custom brand logos, WCAG contrast
+          verification, and technical documentation.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools &amp; Formats</h4>
+        <ul>
+          <li><a href="/">QR Code Generator</a></li>
+          <li><a href="/?type=wifi">Wi-Fi QR Code Maker</a></li>
+          <li><a href="/?type=vcard">vCard Business Card Maker</a></li>
+          <li><a href="/?type=whatsapp">WhatsApp QR Generator</a></li>
+          <li><a href="/?tab=ai">Generative Art QR Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guides &amp; Documentation</h4>
+        <ul>
+          <li><a href="/guides">All Guides &amp; Tutorials</a></li>
+          <li><a href="/how-qr-codes-work">How QR Codes Work (ISO 18004)</a></li>
+          <li><a href="/wifi-qr-code-guide">Wi-Fi QR Setup &amp; Security</a></li>
+          <li><a href="/vcard-qr-code-guide">vCard 3.0 Networking Guide</a></li>
+          <li><a href="/qr-code-marketing-guide">QR Marketing &amp; UTM Tracking</a></li>
+          <li><a href="/print-design-best-practices">Commercial Print &amp; 10:1 Rule</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company &amp; Legal</h4>
+        <ul>
+          <li><a href="/about">About GetMeAQRCode</a></li>
+          <li><a href="/contact">Contact &amp; Support</a></li>
+          <li><a href="/contact#abuse">Report Phishing / Abuse</a></li>
+          <li><a href="/privacy">Privacy Policy (GDPR / CCPA)</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GetMeAQRCode. All rights reserved.</p>
+      <p class="denso-attribution"><strong>Legal Notice:</strong> QR Code is a registered trademark of <strong>DENSO WAVE
+          INCORPORATED</strong>.</p>
+    </div>
+  </footer>
+
+  <script src="/js/site-common.js"></script>
+</body>
+
+</html>
+
